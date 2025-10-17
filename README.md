@@ -1,40 +1,43 @@
 # AtlasYazılım TestCase — Backend + SPA (Vite + React)
 
-Small sample solution created by Visual Studio that contains:
-- `TestCase.Server` — ASP.NET Core Web API (.NET 8) with EF Core (SQLite in-memory), Polly policies, middleware and Swagger.
-- `testcase.client` — React + Vite SPA used as a simple front-end (dev server with HTTPS and SPA proxy).
-- (Also includes a tiny `API` sample project created by template.)
+Visual Studio tarafından oluşturulmuş küçük bir örnek çözüm. İçeriğinde şunlar bulunur:
 
-This README explains how to run the solution, where the important endpoints are, and quick examples.
+* **`TestCase.Server`** — ASP.NET Core Web API (.NET 8) projesi. EF Core (SQLite in-memory), Polly politikaları, middleware ve Swagger içerir.
+* **`testcase.client`** — React + Vite SPA (Single Page Application) ön yüzü. HTTPS destekli geliştirme sunucusu ve SPA proxy ayarları mevcuttur.
+* (Ayrıca şablonla oluşturulmuş küçük bir **`API`** örnek projesi de dahildir.)
 
----
-
-## Requirements
-
-- .NET 8 SDK
-- Node.js (v18+ recommended) and npm
-- Visual Studio 2022 (recommended) or VS Code + CLI
-- Docker (optional, to run the container)
+Bu README dosyası, çözümün nasıl çalıştırılacağını, önemli uç noktaların (endpoint) nerede olduğunu ve kısa örnekleri açıklar.
 
 ---
 
-## Project layout (important paths)
+## Gereksinimler
 
-- `TestCase\TestCase.Server` — server project (main API)
-  - Program and DI registration, in-memory SQLite & seeding are configured here.
-  - Health check: `/health`
-  - Swagger (Development): `/swagger`
-- `testcase.client` — Vite + React SPA
-  - Dev server certificate and proxy are set up in `vite.config.js` (uses ASP.NET dev certs).
-- `Dockerfile` — multi-stage image for the server (exposes `8080`/`8081` in container).
+* .NET 8 SDK
+* Node.js (v18+ önerilir) ve npm
+* Visual Studio 2022 (önerilen) veya VS Code + CLI
+* Docker (isteğe bağlı, konteyner olarak çalıştırmak için)
 
 ---
 
-## Running locally
+## Proje yapısı (önemli dizinler)
 
-Preferred: open the solution in Visual Studio and run the startup profile:
+* **`TestCase\TestCase.Server`** — Sunucu projesi (ana API)
 
-- Open solution in Visual Studio.
-- Select the `TestCase.Server` startup project (or set multiple startup projects if you want SPA + API).
-- Choose a launch profile (for example __http__, __https__, __IIS Express__ or __Container (Dockerfile)__ from the Run target dropdown).
-- Press F5 (Debug) or Ctrl+F5 (Run).
+  * Program, DI (Dependency Injection) kayıtları, in-memory SQLite ve veri başlangıç (seeding) işlemleri burada yapılır.
+  * Sağlık kontrolü (Health check): `/health`
+  * Swagger (Geliştirme ortamı): `/swagger`
+* **`testcase.client`** — Vite + React SPA
+
+  * Geliştirme sertifikası ve proxy ayarları `vite.config.js` içinde yapılmıştır (ASP.NET geliştirme sertifikalarını kullanır).
+* **`Dockerfile`** — Sunucu için çok aşamalı (multi-stage) imaj tanımı içerir (konteynerde `8080` / `8081` portlarını açar).
+
+---
+
+## Yerel ortamda çalıştırma
+
+**Tercih edilen yöntem:** Çözümü Visual Studio ile açıp başlangıç profilini çalıştırmak.
+
+1. Çözümü Visual Studio’da açın.
+2. Başlangıç projesi olarak **`TestCase.Server`**’ı seçin (veya SPA + API’yi aynı anda çalıştırmak isterseniz birden fazla başlangıç projesi ayarlayın).
+3. Çalıştırma profili seçin — örneğin: **http**, **https**, **IIS Express** veya **Container (Dockerfile)** seçeneklerinden biri.
+4. **F5** (Hata ayıklama) veya **Ctrl+F5** (Doğrudan çalıştırma) tuşlarına basarak uygulamayı başlatın.
